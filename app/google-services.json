@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "57606189832",
+    "project_id": "spotter-69dac",
+    "storage_bucket": "spotter-69dac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:57606189832:android:e45c997c0ffd78b4e872bd",
+        "android_client_info": {
+          "package_name": "com.example.mco2_itismob_gym_app_ui"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzNhUTthuyuvQtodkj89CMdI9wqWnSCQM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
