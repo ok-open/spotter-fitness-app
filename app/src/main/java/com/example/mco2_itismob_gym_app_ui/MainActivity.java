@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int SELECTION = 1;
     private static final int LOGGING = 2;
     private static final int SUMMARY = 3;
+    private static final int GYM_FINDER = 4;
 
     private final int[] checkboxIds =
             {
@@ -120,6 +121,10 @@ public class MainActivity extends AppCompatActivity {
                 {
                     saveEntries();
                     showSelection();
+                }
+                else if (currentScreen == GYM_FINDER)
+                {
+                    finish();
                 }
                 else
                 {
@@ -211,7 +216,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void showGymFinder()
     {
-        backCallback.setEnabled(false);
+        currentScreen = GYM_FINDER;
+        backCallback.setEnabled(true);
         showScreen(R.layout.screen_gym_finder);
     }
 
