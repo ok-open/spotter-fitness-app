@@ -1,7 +1,8 @@
 package com.example.mco2_itismob_gym_app_ui;
 
-import android.os.Bundle;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,6 +20,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -227,6 +229,29 @@ public class MainActivity extends AppCompatActivity {
         backCallback.setEnabled(false);
         showScreen(R.layout.screen_workout_start);
         findViewById(R.id.startWorkoutButton).setOnClickListener(view -> showSelection());
+
+        View logoutButton = findViewById(R.id.logoutButton);
+        if (logoutButton != null)
+        {
+            logoutButton.setOnClickListener(view -> handleLogout());
+        }
+    }
+
+    private void handleLogout()
+    {
+        FirebaseAuth.getInstance().signOut();
+
+        getSharedPreferences("SpotterPrefs", MODE_PRIVATE)
+                .edit()
+                .clear()
+                .apply();
+
+        Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     private void showSelection()
@@ -307,7 +332,7 @@ public class MainActivity extends AppCompatActivity {
                 summary.append(getString(R.string.summary_details_without_weight,
                         getString(exerciseNameIds[i]),
                         Integer.parseInt(entries[i][0]), Integer.parseInt(entries[i][1])));
-              
+
                 workoutEntries.add(new WorkoutDatabaseHelper.WorkoutEntry(
                         getString(exerciseNameIds[i]),
                         Integer.parseInt(entries[i][0]),
@@ -324,7 +349,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 summary.append(getString(R.string.summary_details, getString(exerciseNameIds[i]),
                         Integer.parseInt(entries[i][0]), Integer.parseInt(entries[i][1]), weight));
-                
+
                 workoutEntries.add(new WorkoutDatabaseHelper.WorkoutEntry(
                         getString(exerciseNameIds[i]),
                         Integer.parseInt(entries[i][0]),
